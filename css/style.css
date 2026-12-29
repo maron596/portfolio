@@ -11,8 +11,14 @@
   --accent-deep: #1D5F7A;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html {
+  background: transparent;
 }
 
 body {
