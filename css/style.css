@@ -238,3 +238,47 @@ a:hover {
   border-color: var(--accent);
   transform: translateY(-2px);
 }
+
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 320px;
+  /* ツール名とダイヤの距離をすっきり揃える */
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.skill-name {
+  font-family: 'Inter', 'Zen Kaku Gothic New', sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  color: #1c3545;
+}
+
+.skill-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.diamond {
+  width: 7px;
+  height: 7px;
+  border: 1px solid #b8d5db;
+  /* 未評価：淡いブルーグレーの枠線 */
+  background-color: transparent;
+  transform: rotate(45deg);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.diamond.is-active {
+  border-color: #50b7c1;
+  background-color: #50b7c1;
+  /* 評価済み：メインのターコイズ */
+}
