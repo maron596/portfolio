@@ -69,9 +69,9 @@ body {
 .hero {
   position: relative;
   isolation: isolate;
-  min-height: 20vh;
+  min-height: clamp(280px, 42vh, 430px);
+  padding-block: clamp(56px, 8vh, 96px) clamp(20px, 3vh, 32px);
   background-color: #eef7fb;
-  /* フォールバック用の淡い水色 */
   .inner {
     max-width: 90vw;
     position: absolute;
@@ -83,11 +83,12 @@ body {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(-45deg,
+  /* background: linear-gradient(-45deg,
       #eef7fb,
       #cdeef5,
       #50b7c1,
-      #d8eef8);
+      #d8eef8); */
+  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
   background-size: 400% 400%;
   animation: gradientFlow 18s ease infinite;
 }
@@ -130,6 +131,11 @@ body {
   letter-spacing: 0.03em;
   color: var(--text-muted);
   /* 未定義の場合は #66707A などに変更 */
+  position: relative;
+  z-index: 2;
+  margin-bottom: -1.6em;
+  padding-bottom: 1.6em;
+  /* 次のセクションとの間隔を確保 */
 }
 
 .hero-band {
