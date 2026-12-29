@@ -57,6 +57,16 @@ body {
   padding-bottom: 2px;
 }
 
+.hero-lead {
+  max-width: 560px;
+  margin-top: 20px;
+  font-size: 0.9rem;
+  line-height: 1.9;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  /* 未定義の場合は #66707A などに変更 */
+}
+
 /* セクション見出し（Service / Projects / About 風） */
 .section-head {
   display: flex;
