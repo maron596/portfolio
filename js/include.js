@@ -1,18 +1,34 @@
 async function injectFragment(url, target, position = "beforeend") {
-  const res = await fetch(url);
-  if (!res.ok) return;
-  const html = await res.text();
-  target.insertAdjacentHTML(position, html);
+  try {
+    const res = await fetch(url, { cache: "no-cache" });
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status} (${url})`);
+    }
+    const html = await res.text();
+    target.insertAdjacentHTML(position, html);
+  } catch (err) {
+    console.error("[include.js]", err);
+  }
 }
 
-document.addEventListener("DOMContentLoaded", async () => {
-  const headerPlaceholder = document.querySelector("[data-include='header']");
-  if (headerPlaceholder) {
-    await injectFragment("/portfolio/components/header.html", headerPlaceholder, "afterbegin");
-  }
-});
+// <head> はなるべく早く差し込む
+const headPromise = injectFragment(
+  "/portfolio/components/head.html",
+  document.head,
+  "beforeend"
+);
 
-// <head> はDOM構築中なるべく早く差し込む
-(async () => {
-  await injectFragment("/portfolio/components/head.html", document.head, "beforeend");
-})();
+document.addEventListener("DOMContentLoaded", async () => {
+  await headPromise;
+
+  const headerPlaceholder = document.querySelector('[data-include="header"]');
+  if (!headerPlaceholder) return;
+
+  // プレースホルダーごと差し替えたい場合は beforeend ではなく outerHTML / replaceWith を使う
+  await injectFragment(
+    "/portfolio/components/header.html",
+    headerPlaceholder,
+    "afterend"
+  );
+  headerPlaceholder.remove();
+});
