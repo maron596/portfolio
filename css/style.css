@@ -1,5 +1,5 @@
 :root {
-  --bg-page: #FAFBFB;
+  --bg-page: #f0f7f7;
   --bg-surface: #FFFFFF;
   --text-main: #22252A;
   --text-muted: #66707A;
@@ -68,9 +68,8 @@ body {
 
 .hero {
   position: relative;
-  overflow: hidden;
   isolation: isolate;
-  min-height: 30vh;
+  min-height: 20vh;
   background-color: #eef7fb;
   /* フォールバック用の淡い水色 */
   .inner {
@@ -86,8 +85,8 @@ body {
   z-index: -1;
   background: linear-gradient(-45deg,
       #eef7fb,
-      #cde8f5,
-      #9fd2eb,
+      #cdeef5,
+      #50b7c1,
       #d8eef8);
   background-size: 400% 400%;
   animation: gradientFlow 18s ease infinite;
@@ -112,6 +111,27 @@ body {
   }
 }
 
+.hero__wrapper {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+
+.hero-lead {
+  max-width: 56ch;
+  max-width: 560px;
+  margin-top: 20px;
+  font-size: 0.9rem;
+  line-height: 1.9;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  /* 未定義の場合は #66707A などに変更 */
+}
+
 .hero-band {
   background: var(--accent-soft);
   border-top: 1px solid rgba(79, 179, 217, 0.25);
@@ -128,18 +148,12 @@ body {
   padding-bottom: 2px;
 }
 
-.hero-lead {
-  max-width: 560px;
-  margin-top: 20px;
-  font-size: 0.9rem;
-  line-height: 1.9;
-  letter-spacing: 0.03em;
-  color: var(--text-muted);
-  /* 未定義の場合は #66707A などに変更 */
-}
 
 /* セクション見出し（Service / Projects / About 風） */
 .section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   display: flex;
   align-items: baseline;
   gap: 16px;
