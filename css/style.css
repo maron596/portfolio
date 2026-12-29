@@ -36,6 +36,7 @@ body {
   font-weight: 400;
   letter-spacing: 0.04em;
   line-height: 1.15;
+  font-size: 6rem;
 }
 
 /* ヒーローリード文（英文） */
@@ -72,6 +73,10 @@ body {
   min-height: 30vh;
   background-color: #eef7fb;
   /* フォールバック用の淡い水色 */
+  .inner {
+    max-width: 90vw;
+    position: absolute;
+  }
 }
 
 .hero::before {
