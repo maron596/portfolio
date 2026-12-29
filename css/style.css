@@ -86,12 +86,12 @@ body {
   position: absolute;
   inset: 0;
   z-index: -1;
-  /* background: linear-gradient(-45deg,
-      #eef7fb,
-      #cdeef5,
+  background: linear-gradient(-45deg,
+      #8ad3da,
       #50b7c1,
-      #d8eef8); */
-  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+      #2f8f9b,
+      #a8e0e5);
+  /* background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab); */
   background-size: 400% 400%;
   animation: gradientFlow 18s ease infinite;
 }
