@@ -49,14 +49,16 @@ body {
 
 .hero {
   position: relative;
-  min-height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 30vh;
   background-color: #eef7fb;
   /* フォールバック用の淡い水色 */
 }
 
 .hero::before {
   content: "";
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: -1;
   background: linear-gradient(-45deg,
@@ -80,9 +82,8 @@ body {
   }
 }
 
-/* 動きを抑えたい環境への配慮 */
 @media (prefers-reduced-motion: reduce) {
-  body::before {
+  .hero::before {
     animation: none;
     background-position: 50% 50%;
   }
