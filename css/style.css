@@ -25,8 +25,26 @@ body {
   margin: 0;
   background: var(--bg-page);
   color: var(--text-main);
-  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", sans-serif;
+  font-family: 'Zen Kaku Gothic New', 'Inter', sans-serif;
+  font-weight: 400;
   line-height: 1.8;
+}
+
+/* ヒーロー大見出し（Details Make the Whole.） */
+.hero-title {
+  font-family: 'Cormorant Garamond', 'Zen Kaku Gothic New', serif;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+}
+
+/* ヒーローリード文（英文） */
+.hero-lead {
+  font-family: 'Inter', 'Zen Kaku Gothic New', sans-serif;
+  font-weight: 400;
+  font-size: 0.9rem;
+  line-height: 1.9;
+  letter-spacing: 0.03em;
 }
 
 .container {
