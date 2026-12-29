@@ -69,6 +69,7 @@ body {
   background: linear-gradient(to right, #89d4fe, #4491fc);
 } */
 
+/* ▼FV▼ */
 .hero {
   position: relative;
   isolation: isolate;
@@ -187,6 +188,8 @@ body {
   padding-bottom: 2px;
 }
 
+/* ▲FV▲ */
+
 
 /* セクション見出し（Service / Projects / About 風） */
 .section-head {
@@ -199,8 +202,8 @@ body {
   border-bottom: 1px solid var(--line-subtle);
   padding-bottom: 12px;
   margin: 88px 0 40px;
+  margin-bottom: clamp(40px, 6vw, 64px);
 }
-
 .section-head h2 {
   margin: 0;
   font-size: clamp(2rem, 5vw, 3.5rem);
@@ -284,9 +287,60 @@ a:hover {
 }
 
 
+/* ▼実績▼ */
+
+.section-title {
+  font-family: 'Cormorant Garamond', 'Zen Kaku Gothic New', serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  color: #1c3545;
+}
+
+.section-subtitle {
+  margin-top: 6px;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  color: #5a7382;
+}
+
+/* 実績リスト全体 */
+.works-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(48px, 7vw, 88px);
+}
+
+/* 1件ごとのカード（PCでは横並び） */
+.work-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 偶数番目（2件目など）は画像とテキストを左右反転 */
+.work-item:nth-child(even) .work-card .work-thumb {
+  order: 2;
+}
+
+.work-item:nth-child(even) .work-card .work-body {
+  order: 1;
+  text-align: right;
+  align-items: flex-end;
+}
+
+/* 正方形サムネイル */
 .work-thumb {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
   overflow: hidden;
   background-color: #eef7fb;
 }
@@ -297,10 +351,93 @@ a:hover {
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  /* LPやUIの冒頭を見せたい場合 */
+  transition: transform 0.5s ease;
 }
 
-/* 仮画像表示中だけ少し落ち着かせる場合（任意） */
-.work-thumb.is-placeholder img {
-  opacity: 0.92;
+.work-card:hover .work-thumb img {
+  transform: scale(1.03);
 }
+
+/* テキスト側 */
+.work-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.work-category {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #50b7c1;
+}
+
+.work-title {
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: clamp(1.125rem, 2vw, 1.4rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: #1c3545;
+}
+
+.work-more {
+  margin-top: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  color: #1c3545;
+  border-bottom: 1px solid #d4dfe2;
+  padding-bottom: 4px;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.work-card:hover .work-more {
+  color: #d7961f;
+  border-color: #d7961f;
+}
+
+/* 一覧ページへのリンク（一番下・中央寄せ） */
+.works-footer {
+  margin-top: clamp(56px, 8vw, 88px);
+  text-align: center;
+}
+
+.btn-outline {
+  display: inline-block;
+  padding: 14px 40px;
+  border: 1px solid #1c3545;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #1c3545;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.btn-outline:hover {
+  background-color: #d7961f;
+  border-color: #d7961f;
+  color: #ffffff;
+}
+
+/* SP対応（767px以下は1列・左揃えに統一） */
+@media (max-width: 767px) {
+  .work-card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .work-item:nth-child(even) .work-card .work-thumb,
+  .work-item:nth-child(even) .work-card .work-body {
+    order: initial;
+    text-align: left;
+    align-items: flex-start;
+  }
+}
+/* ▲実績▲ */
+
+/* ▼実績▼ */
+/* ▲実績▲ */
