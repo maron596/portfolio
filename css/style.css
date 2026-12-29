@@ -16,13 +16,39 @@
 }
 
 body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", sans-serif;
+  line-height: 1.8;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ヒーローの帯（元ピンク帯の差し替え） */
+
+/* .hero {
+  position: relative;
+  height: calc(100vh - 70px);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(to right, #89d4fe, #4491fc);
+} */
+
+.hero {
   position: relative;
   min-height: 100vh;
   background-color: #eef7fb;
   /* フォールバック用の淡い水色 */
 }
 
-body::before {
+.hero::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -55,24 +81,6 @@ body::before {
     background-position: 50% 50%;
   }
 }
-
-.container {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-/* ヒーローの帯（元ピンク帯の差し替え） */
-
-/* .hero {
-  position: relative;
-  height: calc(100vh - 70px);
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: linear-gradient(to right, #89d4fe, #4491fc);
-} */
 
 .hero-band {
   background: var(--accent-soft);
