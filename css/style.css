@@ -37,15 +37,18 @@ body {
   letter-spacing: 0.04em;
   line-height: 1.15;
   font-size: 6rem;
+  color: var(--accent-soft);
 }
 
 /* ヒーローリード文（英文） */
-.hero-lead {
+.hero-lead,
+.hero-role {
   font-family: 'Inter', 'Zen Kaku Gothic New', sans-serif;
   font-weight: 400;
   font-size: 0.9rem;
   line-height: 1.9;
   letter-spacing: 0.03em;
+  color: var(--accent-soft);
 }
 
 .container {
