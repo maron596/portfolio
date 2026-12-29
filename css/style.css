@@ -282,3 +282,25 @@ a:hover {
   background-color: #50b7c1;
   /* 評価済み：メインのターコイズ */
 }
+
+
+.work-thumb {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #eef7fb;
+}
+
+.work-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  /* LPやUIの冒頭を見せたい場合 */
+}
+
+/* 仮画像表示中だけ少し落ち着かせる場合（任意） */
+.work-thumb.is-placeholder img {
+  opacity: 0.92;
+}

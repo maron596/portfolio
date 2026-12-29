@@ -32,3 +32,39 @@ document.addEventListener("DOMContentLoaded", async () => {
   );
   headerPlaceholder.remove();
 });
+
+
+
+function initWorkThumbFallback() {
+  const imgs = document.querySelectorAll(".work-thumb img[data-fallback]");
+
+  imgs.forEach((img) => {
+    const thumb = img.closest(".work-thumb");
+
+    img.addEventListener("load", () => {
+      if (!img.currentSrc.startsWith("data:") && thumb) {
+        thumb.classList.remove("is-placeholder");
+      }
+    });
+
+    img.addEventListener(
+      "error",
+      () => {
+        const fallback = img.dataset.fallback;
+        if (!fallback) return;
+        img.src = fallback;
+        if (thumb) thumb.classList.add("is-placeholder");
+      },
+      { once: true }
+    );
+
+    if (img.complete && img.naturalWidth === 0 && img.dataset.fallback) {
+      img.src = img.dataset.fallback;
+      if (thumb) thumb.classList.add("is-placeholder");
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initWorkThumbFallback();
+});
