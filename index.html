@@ -30,14 +30,16 @@
     </section>
 
     <!-- プロフィール -->
-    <section id="about" class="section container">
-      <h2 class="section-title">About</h2>
-      <div class="about-grid">
-        <div class="about-text">
-          <h3>Your Name / 氏名</h3>
-          <p>
+    <section id="about" class="section about" aria-labelledby="about-heading">
+      <div class="wrapper about__grid">
+        <div class="about__content">
+          <h2 id="about-heading" class="section-title">About</h2>
+          <p class="about__name">Your Name / 氏名</p>
+          <p class="about__lead">
             WebデザイナーとしてLP・HP・バナー制作を行っています。ユーザーにとって迷わず情報が伝わる設計と、余白を活かしたシンプルなデザインを得意としています。
           </p>
+          <h3 class="about__skills-title">Skills</h3>
+          <!-- 既存の .skill-list -->
         </div>
         <div class="about-skill">
           <h3>Skills</h3>
@@ -124,12 +126,15 @@
             </li>
           </ul>
         </div>
+        <div class="about__media">
+          <img src="images/avatar-diamond.png" alt="プロフィールイラスト（横顔の自画像）" class="about__avatar">
+        </div>
       </div>
     </section>
 
 
     <!-- 制作実績 -->
-    <section id="works" class="section works" aria-labelledby="works-heading">
+    <section id="works" class="section container works" aria-labelledby="works-heading">
       <div class="wrapper">
         <!-- 見出し（英語タイトル＋日本語サブタイトル） -->
         <div class="section-head">

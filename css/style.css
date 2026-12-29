@@ -230,6 +230,7 @@ a:hover {
   color: var(--accent);
 }
 
+/* ▼プロフィール▼ */
 .project-card {
   background: var(--bg-surface);
   border: 1px solid var(--line-subtle);
@@ -286,6 +287,42 @@ a:hover {
   /* 評価済み：メインのターコイズ */
 }
 
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.85fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 80px);
+}
+
+.about__media {
+  display: flex;
+  justify-content: center;
+  align-self: center;
+}
+
+.about__avatar {
+  width: min(100%, 340px);
+  height: auto;
+  display: block;
+}
+
+/* SP（767px以下）はイラストを上に回すと自己紹介の掴みが良くなります */
+@media (max-width: 767px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .about__media {
+    order: -1;
+  }
+
+  .about__avatar {
+    width: min(68vw, 240px);
+  }
+}
+
+/* ▲プロフィール▲ */
 
 /* ▼実績▼ */
 
