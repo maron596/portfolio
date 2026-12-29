@@ -30,6 +30,17 @@ body {
 }
 
 /* ヒーローの帯（元ピンク帯の差し替え） */
+
+.hero {
+  position: relative;
+  height: calc(100vh - 70px);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(to right, #89d4fe, #4491fc);
+}
+
 .hero-band {
   background: var(--accent-soft);
   border-top: 1px solid rgba(79, 179, 217, 0.25);
