@@ -8,7 +8,7 @@
   /* A案：水色〜クリアブルー（B案にする場合は #3B6FA8 / #EAF1F8 / #1E3A5F に変更） */
   --accent: #4FB3D9;
   --accent-soft: #E8F6FB;
-  --accent-deep: #1D5F7A;
+  --accent-deep: #6f7587;
 }
 
 *,
@@ -37,7 +37,7 @@ body {
   letter-spacing: 0.04em;
   line-height: 1.15;
   font-size: 6rem;
-  color: var(--accent-soft);
+  color: var(--accent-deep);
 }
 
 /* ヒーローリード文（英文） */
@@ -48,7 +48,7 @@ body {
   font-size: 0.9rem;
   line-height: 1.9;
   letter-spacing: 0.03em;
-  color: var(--accent-soft);
+  color: var(--accent-deep);
 }
 
 .container {
@@ -159,10 +159,10 @@ body {
   max-width: 56ch;
   max-width: 560px;
   margin-top: 20px;
-  font-size: 0.9rem;
+  /* font-size: 0.9rem; */
   line-height: 1.9;
   letter-spacing: 0.03em;
-  color: var(--text-muted);
+  /* color: var(--text-muted); */
   /* 未定義の場合は #66707A などに変更 */
   position: relative;
   z-index: 2;
