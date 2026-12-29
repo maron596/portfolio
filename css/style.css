@@ -16,11 +16,44 @@
 }
 
 body {
-  margin: 0;
-  background: var(--bg-page);
-  color: var(--text-main);
-  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", sans-serif;
-  line-height: 1.8;
+  position: relative;
+  min-height: 100vh;
+  background-color: #eef7fb;
+  /* フォールバック用の淡い水色 */
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(-45deg,
+      #eef7fb,
+      #cde8f5,
+      #9fd2eb,
+      #d8eef8);
+  background-size: 400% 400%;
+  animation: gradientFlow 18s ease infinite;
+}
+
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* 動きを抑えたい環境への配慮 */
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+    background-position: 50% 50%;
+  }
 }
 
 .container {
@@ -31,7 +64,7 @@ body {
 
 /* ヒーローの帯（元ピンク帯の差し替え） */
 
-.hero {
+/* .hero {
   position: relative;
   height: calc(100vh - 70px);
   width: 100%;
@@ -39,7 +72,7 @@ body {
   align-items: center;
   justify-content: space-between;
   background: linear-gradient(to right, #89d4fe, #4491fc);
-}
+} */
 
 .hero-band {
   background: var(--accent-soft);
