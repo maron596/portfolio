@@ -6,9 +6,9 @@
   --line-subtle: #DCE3E8;
 
   /* A案：水色〜クリアブルー（B案にする場合は #3B6FA8 / #EAF1F8 / #1E3A5F に変更） */
-  --accent: #4FB3D9;
+  --accent: #cfa04a;
   --accent-soft: #E8F6FB;
-  --accent-deep: #6f7587;
+  --accent-deep: #6e6f71;
 }
 
 *,
@@ -37,7 +37,7 @@ body {
   letter-spacing: 0.04em;
   line-height: 1.15;
   font-size: 6rem;
-  color: var(--accent-deep);
+  color: var(--accent);
 }
 
 /* ヒーローリード文（英文） */
