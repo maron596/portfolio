@@ -1,5 +1,5 @@
 :root {
-  --bg-page: #f0f7f7;
+  --bg-page: #feffff;
   --bg-surface: #FFFFFF;
   --text-main: #22252A;
   --text-muted: #66707A;
@@ -274,7 +274,7 @@ a:hover {
 .diamond {
   width: 7px;
   height: 7px;
-  border: 1px solid #b8d5db;
+  border: 1px solid #6e6f71;
   /* 未評価：淡いブルーグレーの枠線 */
   background-color: transparent;
   transform: rotate(45deg);
@@ -301,7 +301,7 @@ a:hover {
 }
 
 .about__avatar {
-  width: min(100%, 340px);
+  width: min(100%, 150px);
   height: auto;
   display: block;
 }
