@@ -476,5 +476,22 @@ a:hover {
 }
 /* ▲実績▲ */
 
+/* ▼実績一覧▼ */
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.work-card[hidden] {
+  display: none;
+}
+
+.works-filter .is-active {
+  font-weight: 700;
+  opacity: 1;
+}
+/* ▲実績一覧▲ */
+
 /* ▼実績▼ */
 /* ▲実績▲ */

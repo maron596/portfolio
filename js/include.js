@@ -68,3 +68,45 @@ function initWorkThumbFallback() {
 document.addEventListener("DOMContentLoaded", () => {
   initWorkThumbFallback();
 });
+
+
+const filterButtons = document.querySelectorAll('.works-filter [data-filter]');
+const sortSelect = document.getElementById('works-sort-select');
+const grid = document.getElementById('works-grid');
+
+let currentCategory = 'all';
+
+function applyWorksFilterAndSort() {
+  const cards = Array.from(grid.querySelectorAll('.work-card'));
+
+  cards.sort((a, b) => {
+    const dateA = a.dataset.date || '';
+    const dateB = b.dataset.date || '';
+    return sortSelect.value === 'old'
+      ? dateA.localeCompare(dateB)
+      : dateB.localeCompare(dateA);
+  });
+
+  const fragment = document.createDocumentFragment();
+  cards.forEach((card) => {
+    const match = currentCategory === 'all' || card.dataset.category === currentCategory;
+    card.hidden = !match;
+    fragment.appendChild(card);
+  });
+  grid.appendChild(fragment);
+}
+
+filterButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    currentCategory = btn.dataset.filter;
+    filterButtons.forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+    applyWorksFilterAndSort();
+  });
+});
+
+sortSelect.addEventListener('change', applyWorksFilterAndSort);
+applyWorksFilterAndSort();
