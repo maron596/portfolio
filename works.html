@@ -6,14 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Works | Portfolio | maron</title>
     <link rel="stylesheet" href="/portfolio/css/style.css">
-    <script src="/portfolio/js/include.js" defer></script>
+    <link rel="stylesheet" href="/portfolio/css/works.css">
 </head>
 
 <body>
-    <div id="header"></div>
+    <div data-include="header"></div>
 
     <main>
-
         <div class="works-filter" role="tablist" aria-label="実績カテゴリ絞り込み">
             <button type="button" class="is-active" data-filter="all" aria-selected="true">すべて</button>
             <button type="button" data-filter="lp" aria-selected="false">LP</button>
@@ -38,11 +37,13 @@
                     <span class="work-title">ORCIANIS LP</span>
                 </a>
             </li>
+            <li class="works-sizer" aria-hidden="true"></li>
         </ul>
     </main>
 
     <div id="footer"></div>
-    <script src="js/include.js"></script>
+    <script src="https://unpkg.com/shufflejs@6/dist/shuffle.min.js"></script>
+    <script src="/portfolio/js/include.js"></script>
 </body>
 
 </html>
